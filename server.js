@@ -13,16 +13,17 @@ mongoose.connect(process.env.MONGO_URI, {
         useUnifiedTopology: true,
     })
     .then(() => console.log('MongoDB connected'))
-    .catch(err => console.log(err));
+    .catch(err => console.log('MongoDB connection error:', err));
 
 
 const eventSchema = new mongoose.Schema({
-    title: String,
-    date: String,
-    description: String,
+    title: { type: String, required: true },
+    date: { type: String, required: true },
+    description: { type: String },
 });
 
 const Event = mongoose.model('Event', eventSchema);
+
 
 app.get('/events', async(req, res) => {
     try {
@@ -32,6 +33,7 @@ app.get('/events', async(req, res) => {
         res.status(500).json({ error: err.message });
     }
 });
+
 
 app.post('/events', async(req, res) => {
     try {
@@ -43,6 +45,7 @@ app.post('/events', async(req, res) => {
         res.status(500).json({ error: err.message });
     }
 });
+
 
 app.delete('/events/:id', async(req, res) => {
     try {
